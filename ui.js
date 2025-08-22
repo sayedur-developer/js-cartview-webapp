@@ -48,17 +48,36 @@ function renderProducts() {
 function updateCartUI() {
   const cartItemsEl = document.getElementById("cartItems");
   const cartCountEl = document.getElementById("cartCount");
+  const cartSubtotalEl = document.getElementById("cartSubtotal");
   const cartTotalEl = document.getElementById("cartTotal");
   const checkoutBtn = document.getElementById("checkoutBtn");
   const clearCartBtn = document.getElementById("clearCartBtn");
+  const discountRow = document.getElementById("discountRow");
+  const discountAmountEl = document.getElementById("discountAmount");
 
   // Update cart count
-  const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
-  cartCountEl.textContent = totalItems;
+  cartCountEl.textContent = getCartItemCount();
 
   // Enable/disable buttons based on cart content
   checkoutBtn.disabled = cart.length === 0;
   clearCartBtn.disabled = cart.length === 0;
+
+  // Calculate totals
+  const subtotal = calculateSubtotal();
+  const discount = calculateDiscount(subtotal);
+  const total = subtotal - discount;
+
+  // Update subtotal and total displays
+  cartSubtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+  cartTotalEl.textContent = `$${total.toFixed(2)}`;
+
+  // Update discount display if applicable
+  if (discount > 0) {
+    discountRow.classList.remove("d-none");
+    discountAmountEl.textContent = `-$${discount.toFixed(2)}`;
+  } else {
+    discountRow.classList.add("d-none");
+  }
 
   // Update cart items display
   if (cart.length === 0) {
@@ -132,7 +151,4 @@ function updateCartUI() {
       });
     });
   }
-
-  // Update total
-  cartTotalEl.textContent = `$${calculateTotal().toFixed(2)}`;
 }

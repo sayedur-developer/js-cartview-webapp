@@ -48,6 +48,8 @@ function updateQuantity(productId, change) {
 function clearCart() {
   if (confirm("Are you sure you want to clear your cart?")) {
     cart = [];
+    // Also clear any applied promo code
+    clearPromoCode();
     localStorage.removeItem("cart");
     updateCartUI();
   }
@@ -63,7 +65,19 @@ function handleCheckout() {
   clearCart();
 }
 
-// Calculate cart total
-function calculateTotal() {
+// Calculate cart subtotal (before discount)
+function calculateSubtotal() {
   return cart.reduce((total, item) => total + item.price * item.quantity, 0);
+}
+
+// Calculate cart total (after discount if applicable)
+function calculateTotal() {
+  const subtotal = calculateSubtotal();
+  const discount = calculateDiscount(subtotal);
+  return subtotal - discount;
+}
+
+// Get cart item count
+function getCartItemCount() {
+  return cart.reduce((total, item) => total + item.quantity, 0);
 }

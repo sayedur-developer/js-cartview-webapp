@@ -90,3 +90,15 @@ body {
     margin-bottom: 20px;
     color: var(--primary-color);
 }
+
+.promo-section {
+    padding: 15px;
+    background-color: var(--secondary-color);
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.order-summary {
+    border-top: 1px solid #dee2e6;
+    padding-top: 15px;
+}
